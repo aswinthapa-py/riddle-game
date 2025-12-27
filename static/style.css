@@ -28,8 +28,8 @@ body {
     flex: 1; 
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    padding: 3rem 1rem;
+    align-items: center;
+    padding: 2rem 1rem;
 }
 
 /* Main game panel */
@@ -333,4 +333,35 @@ body {
 .app-footer strong {
     color: var(--text);
     font-weight: 500;
+}
+
+@media (max-width: 768px) {
+
+    .page {
+        padding: 1.2rem 0.75rem;
+        align-items: flex-start;
+    }
+
+    .game-panel {
+        padding: 1.5rem 1.25rem;
+        border-radius: 12px;
+    }
+
+    .panel-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .riddle-question {
+        font-size: 1.15rem;
+    }
+
+    .panel-stats {
+        gap: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .primary-btn,
+    .end-game-btn {
+        width: 100%;
+    }
 }
