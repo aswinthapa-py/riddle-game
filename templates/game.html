@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Riddle Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="page">
+    <section class="game-panel">
+
+        <header class="panel-header">
+            <h1>🎮 Riddle Game</h1>
+            <div class="panel-stats">
+                <span>Score: <strong>{{ score }}</strong></span>
+                <span>Attempts: <strong>{{ attempts }}</strong></span>
+                <span>Difficulty: <strong>{{ difficulty|capitalize }}</strong></span>
+                <span>
+                    ⏱
+                    <strong
+                        id="timer"
+                        data-time="{{ time_left }}"
+                        data-show-answer="{{ show_answer | tojson }}"
+                    >
+                        {{ time_left }}s
+                    </strong>
+                </span>
+            </div>
+        </header>
+
+        <div class="panel-body">
+            <p class="riddle-question">{{ riddle.question }}</p>
+
+            {% if show_answer %}
+                <p class="answer-reveal">
+                    💡 Correct answer: <strong>{{ correct_answer }}</strong>
+                </p>
+
+                <form action="/next">
+                    <button class="primary-btn">Next Riddle ➜</button>
+                </form>
+
+            {% else %}
+                <form method="post" class="answer-form">
+                    <input type="text" name="answer" required>
+
+                    {% if message %}
+                        <p class="inline-feedback">{{ message }}</p>
+                    {% endif %}
+
+                    <button class="primary-btn">Check Answer</button>
+                </form>
+
+                {% if not hint_used %}
+                    <form action="/hint">
+                        <button class="secondary-btn">💡 Use Hint (-1)</button>
+                    </form>
+                {% else %}
+                    <div class="hint-box">💡 {{ hint_text }}</div>
+                {% endif %}
+            {% endif %}
+
+            <form action="/end-game" method="post" style="margin-top:1rem;">
+                <button class="end-game-btn">End Game</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script>
+(function () {
+    const timer = document.getElementById("timer");
+    if (!timer) return;
+
+    const showAnswer = timer.dataset.showAnswer === "true";
+    if (showAnswer) return;
+
+    let timeLeft = Number(timer.dataset.time);
+
+    const interval = setInterval(() => {
+        if (timeLeft > 0) {
+            timeLeft--;
+            timer.textContent = timeLeft + "s";
+        }
+
+        if (timeLeft === 0) {
+            clearInterval(interval);
+            window.location.href = "/start";
+        }
+    }, 1000);
+})();
+</script>
+<footer class="app-footer">
+    <p>
+        Created by <strong>Aswin Thapa</strong>
+    </p>
+</footer>
+
+</body>
+</html>

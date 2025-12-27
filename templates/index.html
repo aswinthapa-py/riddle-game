@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Riddle Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="page">
+    <section class="game-panel">
+        <header class="panel-header">
+            <h1>🧩 Riddle Game</h1>
+            <p class="subtitle">Choose your difficulty</p>
+        </header>
+
+        <div class="panel-body">
+            <form action="/start" method="get" class="difficulty-form">
+                <label><input type="radio" name="difficulty" value="easy" checked> Easy</label>
+                <label><input type="radio" name="difficulty" value="medium"> Medium</label>
+                <label><input type="radio" name="difficulty" value="hard"> Hard</label>
+
+                <button class="primary-btn start-btn">
+                    Start Game 🎮
+                </button>
+            </form>
+        </div>
+    </section>
+</main>
+<footer class="app-footer">
+    <p>
+        Created by <strong>Aswin Thapa</strong>
+    </p>
+</footer>
+</body>
+</html>

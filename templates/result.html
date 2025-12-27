@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Complete</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="page">
+    <section class="game-panel result-panel">
+        <header class="panel-header">
+            <h1>🏁 Game Complete</h1>
+        </header>
+
+        <div class="panel-body">
+            <div class="result-score">{{ score }}</div>
+            <div class="result-label">Correct Answers</div>
+
+            <div class="result-stats">
+                <div class="stat">
+                    <span class="stat-value">{{ total }}</span>
+                    <span class="stat-label">Attempted</span>
+                </div>
+
+                <div class="stat">
+                    <span class="stat-value">{{ accuracy }}%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+
+                <div class="stat">
+                    <span class="stat-value">{{ best_streak }}</span>
+                    <span class="stat-label">Best Streak</span>
+                </div>
+
+                <div class="stat">
+                    <span class="stat-value">{{ difficulty }}</span>
+                    <span class="stat-label">Difficulty</span>
+                </div>
+            </div>
+
+            <form action="/restart">
+                <button class="primary-btn">Play Again 🔁</button>
+            </form>
+        </div>
+    </section>
+</main>
+<footer class="app-footer">
+    <p>
+        Created by <strong>Aswin Thapa</strong>
+    </p>
+</footer>
+</body>
+</html>
